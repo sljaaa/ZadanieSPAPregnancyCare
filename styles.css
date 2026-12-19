@@ -1,0 +1,135 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff5f8;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #a64d79;
+}
+
+h3 {
+    text-align: center;
+}
+
+button {
+    background-color: #c76b97;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #a64d79;
+}
+
+#menu {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#dodaj {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.sekcja {
+    display: none;
+}
+
+.sekcja.aktywna {
+    display: block;
+}
+
+.tytul-kategorii {
+    margin: 25px 0;
+}
+
+.formularz {
+    display: none;
+}
+
+.formularz.widoczny {
+    display: block;
+}
+
+.formularz, #formularzKanban {
+    background-color: white;
+    border: 1px solid #e7bfd2;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+    max-width: 400px;
+}
+
+#formularzKanban[hidden] {
+    display: none;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+textarea {
+    min-height: 70px;
+}
+
+.kolumny, .kanban-kolumny {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.dieta-kolumny, .kanban-kolumny {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.kolumna, .kanban-kolumna {
+    background-color: #ffe8f0;
+    border: 1px solid #e7bfd2;
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 200px;
+    min-width: 0;
+}
+
+.karta, .kanban-zadanie {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.karta {
+    white-space: pre-line;
+}
+
+.karta button, .kanban-zadanie button {
+    margin: 8px 5px 0 0;
+    padding: 7px 10px;
+}
+
+#kanban {
+    margin-bottom: 30px;
+}
+
+.kanban-kolumny {
+    margin-top: 15px;
+}

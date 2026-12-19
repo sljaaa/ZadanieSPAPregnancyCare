@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PregnancyCare SPA</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+
+        <h1>Planer dla mam!</h1>
+
+        <div id="kanban">
+
+            <button onclick="pokazFormularzKanban()">Dodaj zadanie</button>
+
+            <form id="formularzKanban" onsubmit="dodajZadanieKanban(event)" hidden>
+                <label>Opis:</label>
+                <textarea id="opisKanban" required></textarea>
+
+                <button type="submit">Akceptuj</button>
+                <button type="button" onclick="zamknijFormularzKanban()">Anuluj</button>
+            </form>
+
+            <div class="kanban-kolumny">
+                <div class="kanban-kolumna">
+                    <h3>Zalecenia</h3>
+                    <div id="kanban-zalecenia"></div>
+                </div>
+
+                <div class="kanban-kolumna">
+                    <h3>W trakcie</h3>
+                    <div id="kanban-wtrakcie"></div>
+                </div>
+
+                <div class="kanban-kolumna">
+                    <h3>Wykonane</h3>
+                    <div id="kanban-wykonane"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu">
+            <button onclick="zmienKategorie('wizyty')">Wizyty</button>
+            <button onclick="zmienKategorie('suplementy')">Suplementy</button>
+            <button onclick="zmienKategorie('dieta')">Dieta</button>
+        </div>
+
+        <div id="dodaj">
+            <button onclick="pokazFormularz()">Dodaj</button>
+        </div>
+
+        <div id="wizyty" class="sekcja aktywna">
+
+            <h1 class="tytul-kategorii">Moje Wizyty i Badania</h1>
+
+            <div class="formularz">
+                <h3>Dodaj wizytę</h3>
+
+                <form onsubmit="zapisz(event, 'wizyty')">
+                    <label>Data i godzina:</label>
+                    <input type="datetime-local" name="data" required>
+
+                    <label>Miejsce:</label>
+                    <input type="text" name="miejsce" required>
+
+                    <label>Opis:</label>
+                    <textarea name="opis" required></textarea>
+
+                    <button type="submit">Akceptuj</button>
+                    <button type="button" onclick="zamknijFormularz()">Anuluj</button>
+                </form>
+            </div>
+
+            <div class="kolumny">
+                <div class="kolumna">
+                    <h3>Zaplanowane wizyty</h3>
+                    <div id="listaWizyt"></div>
+                </div>
+
+                <div class="kolumna">
+                    <h3>Byłe wizyty</h3>
+                    <div id="byleWizyty"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="suplementy" class="sekcja">
+
+            <h1 class="tytul-kategorii">Moje Suplementy</h1>
+
+            <div class="formularz">
+                <h3>Dodaj suplement</h3>
+
+                <form onsubmit="zapisz(event, 'suplementy')">
+                    <label>Nazwa:</label>
+                    <input type="text" name="nazwa" required>
+
+                    <label>Dawka:</label>
+                    <input type="text" name="dawka" required>
+
+                    <label>Godzina:</label>
+                    <input type="time" name="godzina" required>
+
+                    <label>Opis:</label>
+                    <textarea name="opis" required></textarea>
+
+                    <button type="submit">Akceptuj</button>
+                    <button type="button" onclick="zamknijFormularz()">Anuluj</button>
+                </form>
+            </div>
+
+            <div class="kolumny">
+                <div class="kolumna">
+                    <h3>Aktualne suplementy</h3>
+                    <div id="listaSuplementow"></div>
+                </div>
+
+                <div class="kolumna">
+                    <h3>Byłe suplementy</h3>
+                    <div id="byleSuplementy"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dieta" class="sekcja">
+
+            <h1 class="tytul-kategorii">Moja Dieta</h1>
+
+            <div class="formularz">
+                <h3>Dodaj do diety</h3>
+
+                <form onsubmit="zapisz(event, 'dieta')">
+                    <label>Kategoria:</label>
+                    <select name="typ">
+                        <option value="posilek">Zaplanowany posiłek</option>
+                        <option value="zalecane">Zalecany produkt</option>
+                        <option value="niezalecane">Niezalecany produkt</option>
+                    </select>
+
+                    <label>Opis:</label>
+                    <textarea name="opis" required></textarea>
+
+                    <button type="submit">Akceptuj</button>
+                    <button type="button" onclick="zamknijFormularz()">Anuluj</button>
+                </form>
+            </div>
+
+            <div class="kolumny dieta-kolumny">
+                <div class="kolumna">
+                    <h3>Zaplanowane posiłki</h3>
+                    <div id="posilki"></div>
+                </div>
+
+                <div class="kolumna">
+                    <h3>Zalecane produkty</h3>
+                    <div id="zalecane"></div>
+                </div>
+
+                <div class="kolumna">
+                    <h3>Niezalecane produkty</h3>
+                    <div id="niezalecane"></div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
