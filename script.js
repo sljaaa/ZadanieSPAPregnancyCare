@@ -123,3 +123,52 @@ function przesunKarte(karta, kierunek) {
         document.getElementById(kolumny[index]).append(karta);
     }
 }
+
+function zapiszDane() {
+    let dane = {
+        karty: [...document.querySelectorAll('.karta')].map(k => ({
+            sekcja: k.closest('.sekcja').id,
+            kolumna: k.parentElement.id,
+            pola: k.dane
+        })),
+        zadania: [...document.querySelectorAll('.kanban-zadanie')].map(k => ({
+            opis: k.firstChild.textContent,
+            kolumna: k.parentElement.id
+        }))
+    };
+
+    localStorage.setItem('planer', JSON.stringify(dane));
+}
+
+let dane = JSON.parse(localStorage.getItem('planer'));
+
+if (dane) {
+    dane.karty.forEach(k => {
+        let form = document.querySelector('#' + k.sekcja + ' form');
+
+        for (let pole in k.pola)
+            form.elements[pole].value = k.pola[pole];
+
+        form.dispatchEvent(new Event('submit', {cancelable: true}));
+
+        if (k.kolumna.startsWith('byle')) {
+            let id = k.sekcja === 'wizyty' ? 'listaWizyt' : 'listaSuplementow';
+            document.getElementById(id).lastElementChild.lastElementChild.click();
+        }
+    });
+
+    dane.zadania.forEach(z => {
+        document.getElementById('opisKanban').value = z.opis;
+        document.getElementById('formularzKanban')
+            .dispatchEvent(new Event('submit', {cancelable: true}));
+
+        let karta = document.getElementById('kanban-zalecenia').lastElementChild;
+        document.getElementById(z.kolumna).append(karta);
+    });
+}
+
+let obserwator = new MutationObserver(zapiszDane);
+
+document.querySelectorAll('.kolumna, .kanban-kolumna').forEach(k => {
+    obserwator.observe(k, {childList: true, subtree: true, characterData: true});
+});
