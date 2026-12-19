@@ -108,7 +108,7 @@ textarea {
     min-width: 0;
 }
 
-.karta, .kanban-zadanie {
+.karta, .kanban-zadanie, .produkt {
     background-color: white;
     border: 1px solid #ddd;
     border-radius: 10px;
